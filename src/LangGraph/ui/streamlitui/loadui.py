@@ -3,6 +3,13 @@ import os
 import uuid 
 
 from src.LangGraph.ui.ui_config import Config
+from dotenv import load_dotenv
+
+load_dotenv()
+TAVILY_API_KEY = os.getenv("TAVILY_API_KEY")
+GROQ_API_KEY = os.getenv("GROQ_API_KEY")
+NEWS_DATA_API_KEY = os.getenv("NEWS_DATA_API_KEY")
+
 
 class LoadStreamLitUI:
     def __init__(self):
@@ -37,7 +44,7 @@ class LoadStreamLitUI:
 
                     if not self.user_controls["other_model"]:
                         st.warning("Please Enter your model to proceed")
-                self.user_controls["GROQ_API_KEY"]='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'
+                self.user_controls["GROQ_API_KEY"]=GROQ_API_KEY
             self.user_controls["NEWS_TYPE"]='news'
             self.user_controls["USE_CASE_OPTIONS"]= st.selectbox("Select Usecase",usecase_options)
             if self.user_controls['USE_CASE_OPTIONS']!='Chatbot with tavily search':
@@ -52,7 +59,7 @@ class LoadStreamLitUI:
             # Usecase options
             
             if (self.user_controls["USE_CASE_OPTIONS"]=="News"):
-                os.environ["TAVILY_API_KEY"] = self.user_controls["TAVILY_API_KEY"]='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'
+                os.environ["TAVILY_API_KEY"] = self.user_controls["TAVILY_API_KEY"]=TAVILY_API_KEY
 
             
 

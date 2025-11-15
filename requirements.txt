@@ -8,4 +8,5 @@ faiss-cpu
 streamlit
 tavily-python
 pydantic
-
+newsdataapi
+python-dotenv

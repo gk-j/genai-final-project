@@ -4,7 +4,12 @@ from langchain.tools import BaseTool
 from newsdataapi import NewsDataApiClient
 from pydantic import PrivateAttr
 from typing import Any, Dict
+from dotenv import load_dotenv
+import os
+load_dotenv()
+TAVILY_API_KEY = os.getenv("TAVILY_API_KEY")
 
+NEWS_DATA_API_KEY = os.getenv("NEWS_DATA_API_KEY")
 
 class NewsDataSearch(BaseTool):
     name: str = "newsdata_search"
@@ -42,8 +47,8 @@ def get_tools():
     """
     Return the list of tools to be used in the chatbot
     """
-    tools=[TavilySearchResults(api_key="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",max_results=2),
-           NewsDataSearch(api_key="pub_d4e17f2d97a244a5b8a842098b6065f5")
+    tools=[TavilySearchResults(api_key=TAVILY_API_KEY,max_results=2),
+           NewsDataSearch(api_key=NEWS_DATA_API_KEY)
            ]
     return tools
 
